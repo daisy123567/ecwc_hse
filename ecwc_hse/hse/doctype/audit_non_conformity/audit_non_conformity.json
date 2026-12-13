@@ -1,0 +1,81 @@
+{
+ "doctype": "DocType",
+ "name": "Audit Non-Conformity",
+ "module": "HSE",
+ "custom": 0,
+ "creation": "2026-12-13 00:00:00.000000",
+ "modified": "2026-12-13 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "engine": "InnoDB",
+ "field_order": [
+  "clause",
+  "description",
+  "severity",
+  "responsible_unit",
+  "unit_email",
+  "due_date",
+  "corrective_action",
+  "corrective_action_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "clause",
+   "label": "Clause",
+   "fieldtype": "Data",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "description",
+   "label": "Description",
+   "fieldtype": "Small Text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "severity",
+   "label": "Severity",
+   "fieldtype": "Select",
+   "options": "Minor\nMajor",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "responsible_unit",
+   "label": "Responsible Unit",
+   "fieldtype": "Link",
+   "options": "Department",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "unit_email",
+   "label": "Unit E-mail",
+   "fieldtype": "Data",
+   "options": "Email",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "due_date",
+   "label": "Due Date",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "corrective_action",
+   "label": "Corrective Action",
+   "fieldtype": "Link",
+   "options": "Corrective Action",
+   "read_only": 1
+  },
+  {
+   "fieldname": "corrective_action_status",
+   "label": "Corrective Action Status",
+   "fieldtype": "Select",
+   "options": "Open\nIn Progress\nClosed",
+   "read_only": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}

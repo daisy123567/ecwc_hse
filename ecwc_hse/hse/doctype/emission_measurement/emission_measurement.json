@@ -1,0 +1,142 @@
+{
+ "doctype": "DocType",
+ "name": "Emission Measurement",
+ "module": "HSE",
+ "custom": 0,
+ "creation": "2026-12-13 00:00:00.000000",
+ "modified": "2026-12-13 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "engine": "InnoDB",
+ "field_order": [
+  "project",
+  "measurement_date",
+  "measurement_type",
+  "location",
+  "instrument",
+  "measured_value",
+  "unit",
+  "permissible_limit",
+  "within_limit",
+  "measured_by",
+  "attachments"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "label": "Project",
+   "fieldtype": "Link",
+   "options": "Project"
+  },
+  {
+   "fieldname": "measurement_date",
+   "label": "Measurement Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "measurement_type",
+   "label": "Measurement Type",
+   "fieldtype": "Select",
+   "options": "Noise\nDust\nParticulate Matter",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "location",
+   "label": "Location",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "instrument",
+   "label": "Instrument",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "measured_value",
+   "label": "Measured Value",
+   "fieldtype": "Float",
+   "reqd": 1
+  },
+  {
+   "fieldname": "unit",
+   "label": "Unit",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "permissible_limit",
+   "label": "Permissible Limit",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "within_limit",
+   "label": "Within Limit",
+   "fieldtype": "Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "measured_by",
+   "label": "Measured By",
+   "fieldtype": "Link",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "attachments",
+   "label": "Attachments",
+   "fieldtype": "Table",
+   "options": "HSE Attachment",
+   "reqd": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "HSE Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HSE Engineer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HSE Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "autoname": "format:EM-{YYYY}-{####}",
+ "naming_rule": "Expression"
+}

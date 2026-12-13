@@ -1,0 +1,50 @@
+{
+ "doctype": "DocType",
+ "name": "Driver Training Record",
+ "module": "HSE",
+ "custom": 0,
+ "creation": "2026-12-13 00:00:00.000000",
+ "modified": "2026-12-13 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "engine": "InnoDB",
+ "field_order": [
+  "training_date",
+  "topic",
+  "next_due_date",
+  "certificate"
+ ],
+ "fields": [
+  {
+   "fieldname": "training_date",
+   "label": "Training Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "topic",
+   "label": "Topic",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "next_due_date",
+   "label": "Next Due Date",
+   "fieldtype": "Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "certificate",
+   "label": "Certificate",
+   "fieldtype": "Attach"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}

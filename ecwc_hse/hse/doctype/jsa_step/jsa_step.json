@@ -1,0 +1,55 @@
+{
+ "doctype": "DocType",
+ "name": "JSA Step",
+ "module": "HSE",
+ "custom": 0,
+ "creation": "2026-12-13 00:00:00.000000",
+ "modified": "2026-12-13 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "engine": "InnoDB",
+ "field_order": [
+  "step_no",
+  "task_step",
+  "hazards",
+  "controls",
+  "responsible"
+ ],
+ "fields": [
+  {
+   "fieldname": "step_no",
+   "label": "Step No",
+   "fieldtype": "Int",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "task_step",
+   "label": "Task Step",
+   "fieldtype": "Small Text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "hazards",
+   "label": "Hazards",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "controls",
+   "label": "Controls",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "responsible",
+   "label": "Responsible",
+   "fieldtype": "Link",
+   "options": "Employee",
+   "in_list_view": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}
