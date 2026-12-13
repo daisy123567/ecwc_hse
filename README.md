@@ -16,9 +16,9 @@ bench --site <site> migrate
 bench --site <site> clear-cache && bench restart
 ```
 
-Requires ERPNext. Install HRMS too if you want the 10% employee share sent to payroll (Additional Salary) and
-if your Vehicle / Driver doctypes come from HRMS. Install this app **after** the doctypes you already built
-(Permit To work Registry, Clinic Visit, Employee Medical Allotment) exist on the site.
+Requires ERPNext and HRMS (Medical Bill uses Additional Salary and Salary Component). Install this app **after** the
+doctypes you already built (Permit To work Registry, Clinic Visit, Employee Medical Allotment) exist on the site.
+On a test copy that lacks them, install `ecwc_hse_base` first (see INSTALL_TEST.md).
 
 Re-run the set-up at any time (safe to repeat, it only creates what is missing):
 

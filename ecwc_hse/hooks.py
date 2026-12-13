@@ -4,7 +4,7 @@ app_publisher = "ERP Solution Ethiopia PLC"
 app_description = "ECWC HSE module: incidents, medical insurance, compensation, audits, vehicle safety, HSE and clinic materials"
 app_email = "info@erpsolutionethiopia.com"
 app_license = "mit"
-required_apps = ["erpnext"]
+required_apps = ["erpnext", "hrms"]
 
 after_install = "ecwc_hse.setup.install.after_install"
 
