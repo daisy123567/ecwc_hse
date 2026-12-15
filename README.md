@@ -26,6 +26,19 @@ Re-run the set-up at any time (safe to repeat, it only creates what is missing):
 bench --site <site> execute ecwc_hse.setup.install.setup_all
 ```
 
+## Installing on a site that already has an HSE module
+
+This app's module is named **HSE**. If the site already has a custom HSE module (with your own doctypes in it):
+
+```bash
+bench --site <site> backup --with-files
+bench --site <site> install-app ecwc_hse --force
+```
+
+`--force` lets the installer accept the existing module name; `before_install` then points the module at this app.
+Existing doctypes in the module are left alone. **Never uninstall `ecwc_hse` from a site whose HSE module holds
+other work**: uninstalling removes the doctypes of the app's modules. Restore from backup instead.
+
 ## What install does
 
 - Creates the 16 roles (skips existing).
@@ -51,7 +64,7 @@ bench --site <site> execute ecwc_hse.setup.install.setup_all
 `Employee Medical Allotment`: employee, year, annual_limit, total_charges, remaining_balance.
 `Clinic Visit`: visit_date, employee. `Permit To work Registry`: valid_from.
 `Vehicle.end_date` (insurance end), `Driver.expiry_date` (licence expiry).
-If yours differ, change them in `ecwc_hse/doctype/medical_bill/medical_bill.py`, `ecwc_hse/doctype/hse_periodic_report/hse_periodic_report.py` and `tasks.py`.
+If yours differ, change them in `hse/doctype/medical_bill/medical_bill.py`, `hse/doctype/hse_periodic_report/hse_periodic_report.py` and `tasks.py`.
 
 ## Changes from the build specification
 

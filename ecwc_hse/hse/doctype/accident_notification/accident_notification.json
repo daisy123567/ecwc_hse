@@ -1,0 +1,348 @@
+{
+ "doctype": "DocType",
+ "name": "Accident Notification",
+ "module": "HSE",
+ "custom": 0,
+ "creation": "2026-12-13 00:00:00.000000",
+ "modified": "2026-12-13 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "engine": "InnoDB",
+ "field_order": [
+  "case_type",
+  "employee",
+  "employee_name",
+  "employee_category",
+  "project",
+  "accident_date",
+  "accident_time",
+  "location",
+  "description",
+  "is_amputation",
+  "incident_report",
+  "sb_board_decision",
+  "requires_board_decision",
+  "board_issuer",
+  "board_decision_date",
+  "board_percent",
+  "sb_payment_and_compensation",
+  "company_paid_full",
+  "employee_paid_personally",
+  "insurer_request_amount",
+  "monthly_salary",
+  "daily_rate",
+  "treated_as_permanent",
+  "compensation_formula",
+  "compensation_amount",
+  "compensation_payer",
+  "compensation_status",
+  "sb_medical_bills",
+  "medical_bills",
+  "total_company_paid",
+  "total_employee_paid",
+  "attachments",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "case_type",
+   "label": "Case Type",
+   "fieldtype": "Select",
+   "options": "Project\nHead Office",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "employee",
+   "label": "Employee",
+   "fieldtype": "Link",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "label": "Employee Name",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "fetch_from": "employee.employee_name"
+  },
+  {
+   "fieldname": "employee_category",
+   "label": "Employee Category",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "fetch_from": "employee.custom_employee_category"
+  },
+  {
+   "fieldname": "project",
+   "label": "Project",
+   "fieldtype": "Link",
+   "options": "Project",
+   "depends_on": "eval:doc.case_type=='Project'",
+   "mandatory_depends_on": "eval:doc.case_type=='Project'"
+  },
+  {
+   "fieldname": "accident_date",
+   "label": "Accident Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "accident_time",
+   "label": "Accident Time",
+   "fieldtype": "Time"
+  },
+  {
+   "fieldname": "location",
+   "label": "Location",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "description",
+   "label": "Description",
+   "fieldtype": "Text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "is_amputation",
+   "label": "Is Amputation",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "incident_report",
+   "label": "Incident Report",
+   "fieldtype": "Link",
+   "options": "Incident Report"
+  },
+  {
+   "fieldname": "sb_board_decision",
+   "label": "Board Decision",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "requires_board_decision",
+   "label": "Requires Board Decision",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "board_issuer",
+   "label": "Board Decision Issued By",
+   "fieldtype": "Select",
+   "options": "EIC\nECWC",
+   "depends_on": "eval:doc.requires_board_decision"
+  },
+  {
+   "fieldname": "board_decision_date",
+   "label": "Board Decision Date",
+   "fieldtype": "Date",
+   "options": "d=eval:doc.requires_board_decision"
+  },
+  {
+   "fieldname": "board_percent",
+   "label": "Board % (of accident / compensation)",
+   "fieldtype": "Percent",
+   "default": "100"
+  },
+  {
+   "fieldname": "sb_payment_and_compensation",
+   "label": "Payment and Compensation",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "company_paid_full",
+   "label": "Company Paid Full Bill",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "employee_paid_personally",
+   "label": "Employee Paid Personally",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "insurer_request_amount",
+   "label": "Insurer Request Amount",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "monthly_salary",
+   "label": "Monthly Salary",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "daily_rate",
+   "label": "Daily Rate",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "treated_as_permanent",
+   "label": "Contract Treated As Permanent",
+   "fieldtype": "Check",
+   "options": "d=eval:doc.employee_category=='Contract'"
+  },
+  {
+   "fieldname": "compensation_formula",
+   "label": "Compensation Formula",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "compensation_amount",
+   "label": "Compensation Amount",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "compensation_payer",
+   "label": "Compensation Paid By",
+   "fieldtype": "Select",
+   "options": "EIC\nECWC",
+   "read_only": 1
+  },
+  {
+   "fieldname": "compensation_status",
+   "label": "Compensation Status",
+   "fieldtype": "Select",
+   "options": "Not Required\nNot Requested\nRequested\nReceived\nRejected",
+   "read_only": 1,
+   "default": "Not Required"
+  },
+  {
+   "fieldname": "sb_medical_bills",
+   "label": "Medical Bills",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "medical_bills",
+   "label": "Medical Bills",
+   "fieldtype": "Table",
+   "options": "Accident Medical Bill",
+   "reqd": 0
+  },
+  {
+   "fieldname": "total_company_paid",
+   "label": "Total Paid By Company",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_employee_paid",
+   "label": "Total Paid By Employee",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "attachments",
+   "label": "Attachments",
+   "fieldtype": "Table",
+   "options": "HSE Attachment",
+   "reqd": 0
+  },
+  {
+   "fieldname": "amended_from",
+   "label": "Amended From",
+   "fieldtype": "Link",
+   "options": "Accident Notification",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Medical Insurance Staff",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Medical Insurance Team Leader",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Project HR",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Clinic Service Head",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HSE Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "CFO",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "HSE Engineer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "autoname": "format:AN-{YYYY}-{####}",
+ "naming_rule": "Expression",
+ "is_submittable": 1
+}

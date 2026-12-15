@@ -45,6 +45,15 @@ ITEM_GROUPS = {
 }
 
 
+def before_install():
+    """The site may already have a custom Module Def "HSE" (your own doctypes live in it).
+    Hand its code ownership to this app so the app's doctypes and reports load from here.
+    Existing custom doctypes in the module are not touched."""
+    if frappe.db.exists("Module Def", "HSE"):
+        frappe.db.set_value("Module Def", "HSE", "app_name", "ecwc_hse")
+        frappe.db.commit()
+
+
 def after_install():
     setup_all()
 

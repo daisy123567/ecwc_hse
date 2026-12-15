@@ -1,0 +1,84 @@
+{
+ "doctype": "DocType",
+ "name": "HIRA Item",
+ "module": "HSE",
+ "custom": 0,
+ "creation": "2026-12-13 00:00:00.000000",
+ "modified": "2026-12-13 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "engine": "InnoDB",
+ "field_order": [
+  "hazard",
+  "risk",
+  "existing_controls",
+  "likelihood",
+  "severity",
+  "risk_rating",
+  "additional_controls",
+  "responsible",
+  "target_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "hazard",
+   "label": "Hazard",
+   "fieldtype": "Small Text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "risk",
+   "label": "Risk",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "existing_controls",
+   "label": "Existing Controls",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "likelihood",
+   "label": "Likelihood",
+   "fieldtype": "Select",
+   "options": "Low\nMedium\nHigh",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "severity",
+   "label": "Severity",
+   "fieldtype": "Select",
+   "options": "Low\nMedium\nHigh",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "risk_rating",
+   "label": "Risk Rating",
+   "fieldtype": "Select",
+   "options": "Low\nMedium\nHigh\nExtreme",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "additional_controls",
+   "label": "Additional Controls",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "responsible",
+   "label": "Responsible",
+   "fieldtype": "Link",
+   "options": "Employee",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "target_date",
+   "label": "Target Date",
+   "fieldtype": "Date"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}

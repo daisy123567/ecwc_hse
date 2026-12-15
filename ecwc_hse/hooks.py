@@ -6,6 +6,7 @@ app_email = "info@erpsolutionethiopia.com"
 app_license = "mit"
 required_apps = ["erpnext", "hrms"]
 
+before_install = "ecwc_hse.setup.install.before_install"
 after_install = "ecwc_hse.setup.install.after_install"
 
 doctype_js = {

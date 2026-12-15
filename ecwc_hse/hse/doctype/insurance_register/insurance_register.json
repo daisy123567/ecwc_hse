@@ -1,0 +1,165 @@
+{
+ "doctype": "DocType",
+ "name": "Insurance Register",
+ "module": "HSE",
+ "custom": 0,
+ "creation": "2026-12-13 00:00:00.000000",
+ "modified": "2026-12-13 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "engine": "InnoDB",
+ "field_order": [
+  "insurance_type",
+  "policy_no",
+  "insurer",
+  "start_date",
+  "end_date",
+  "premium",
+  "sum_insured",
+  "project",
+  "property_description",
+  "risks_covered",
+  "covered_categories",
+  "status",
+  "attachments"
+ ],
+ "fields": [
+  {
+   "fieldname": "insurance_type",
+   "label": "Insurance Type",
+   "fieldtype": "Select",
+   "options": "Health\nAccident and Life\nProperty",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "policy_no",
+   "label": "Policy No",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "insurer",
+   "label": "Insurer",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "start_date",
+   "label": "Start Date",
+   "fieldtype": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_date",
+   "label": "End Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "premium",
+   "label": "Premium",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "sum_insured",
+   "label": "Sum Insured",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "project",
+   "label": "Project",
+   "fieldtype": "Link",
+   "options": "Project",
+   "depends_on": "eval:doc.insurance_type=='Property'",
+   "mandatory_depends_on": "eval:doc.insurance_type=='Property'"
+  },
+  {
+   "fieldname": "property_description",
+   "label": "Property Description",
+   "fieldtype": "Small Text",
+   "options": "d=eval:doc.insurance_type=='Property'"
+  },
+  {
+   "fieldname": "risks_covered",
+   "label": "Risks Covered",
+   "fieldtype": "Small Text",
+   "options": "d=eval:doc.insurance_type=='Property'"
+  },
+  {
+   "fieldname": "covered_categories",
+   "label": "Covered Categories",
+   "fieldtype": "Table",
+   "options": "Insurance Covered Category",
+   "reqd": 0
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Active\nExpiring Soon\nExpired",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "attachments",
+   "label": "Attachments",
+   "fieldtype": "Table",
+   "options": "HSE Attachment",
+   "reqd": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Medical Insurance Staff",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Medical Insurance Team Leader",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HSE Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "HSE Engineer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "autoname": "format:INS-{YYYY}-{###}",
+ "naming_rule": "Expression"
+}
