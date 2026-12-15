@@ -51,7 +51,7 @@ bench --site <site> execute ecwc_hse.setup.install.setup_all
 `Employee Medical Allotment`: employee, year, annual_limit, total_charges, remaining_balance.
 `Clinic Visit`: visit_date, employee. `Permit To work Registry`: valid_from.
 `Vehicle.end_date` (insurance end), `Driver.expiry_date` (licence expiry).
-If yours differ, change them in `hse/doctype/medical_bill/medical_bill.py`, `hse/doctype/hse_periodic_report/hse_periodic_report.py` and `tasks.py`.
+If yours differ, change them in `ecwc_hse/doctype/medical_bill/medical_bill.py`, `ecwc_hse/doctype/hse_periodic_report/hse_periodic_report.py` and `tasks.py`.
 
 ## Changes from the build specification
 

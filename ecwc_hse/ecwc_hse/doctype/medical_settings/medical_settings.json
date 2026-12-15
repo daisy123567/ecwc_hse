@@ -1,0 +1,140 @@
+{
+ "doctype": "DocType",
+ "name": "Medical Settings",
+ "module": "ECWC HSE",
+ "custom": 0,
+ "creation": "2026-12-13 00:00:00.000000",
+ "modified": "2026-12-13 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "engine": "InnoDB",
+ "field_order": [
+  "default_annual_allotment",
+  "employee_percent",
+  "company_percent",
+  "sb_accounts",
+  "company",
+  "cost_center",
+  "expense_account",
+  "employee_receivable_account",
+  "payable_account",
+  "payroll_component"
+ ],
+ "fields": [
+  {
+   "fieldname": "default_annual_allotment",
+   "label": "Default Annual Allotment",
+   "fieldtype": "Currency",
+   "default": "150000"
+  },
+  {
+   "fieldname": "employee_percent",
+   "label": "Employee Contribution %",
+   "fieldtype": "Percent",
+   "default": "10"
+  },
+  {
+   "fieldname": "company_percent",
+   "label": "Company Contribution %",
+   "fieldtype": "Percent",
+   "default": "90"
+  },
+  {
+   "fieldname": "sb_accounts",
+   "label": "Accounts",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company"
+  },
+  {
+   "fieldname": "cost_center",
+   "label": "Cost Center",
+   "fieldtype": "Link",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "expense_account",
+   "label": "Medical Expense Account",
+   "fieldtype": "Link",
+   "options": "Account"
+  },
+  {
+   "fieldname": "employee_receivable_account",
+   "label": "Employee Receivable Account",
+   "fieldtype": "Link",
+   "options": "Account"
+  },
+  {
+   "fieldname": "payable_account",
+   "label": "Provider Payable Account",
+   "fieldtype": "Link",
+   "options": "Account"
+  },
+  {
+   "fieldname": "payroll_component",
+   "label": "Payroll Deduction Component",
+   "fieldtype": "Link",
+   "options": "Salary Component"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "report": 0,
+   "export": 0,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Medical Insurance Staff",
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "report": 0,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Medical Insurance Team Leader",
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "report": 0,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HSE Manager",
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "report": 0,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HSE Engineer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "issingle": 1
+}

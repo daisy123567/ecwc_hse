@@ -1,0 +1,156 @@
+{
+ "doctype": "DocType",
+ "name": "HSE Training",
+ "module": "ECWC HSE",
+ "custom": 0,
+ "creation": "2026-12-13 00:00:00.000000",
+ "modified": "2026-12-13 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "engine": "InnoDB",
+ "field_order": [
+  "training_category",
+  "training_type",
+  "campaign_name",
+  "project",
+  "training_date",
+  "trainer",
+  "topic",
+  "duration_hours",
+  "participants",
+  "total_participants",
+  "attachments"
+ ],
+ "fields": [
+  {
+   "fieldname": "training_category",
+   "label": "Category",
+   "fieldtype": "Select",
+   "options": "HSE\nClinic",
+   "default": "HSE"
+  },
+  {
+   "fieldname": "training_type",
+   "label": "Training Type",
+   "fieldtype": "Select",
+   "options": "Induction Training\nJob-Specific HSE Training\nToolbox Talk\nDaily Activity Briefing\nHSE Demonstration\nHSE Meeting\nHSE Campaign\nHSE Site Tour\nFirst Aid Training\nClinical Training\nRefresher Training\nStaff Orientation",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "campaign_name",
+   "label": "Campaign Name",
+   "fieldtype": "Data",
+   "options": "d=eval:doc.training_type=='HSE Campaign'"
+  },
+  {
+   "fieldname": "project",
+   "label": "Project",
+   "fieldtype": "Link",
+   "options": "Project"
+  },
+  {
+   "fieldname": "training_date",
+   "label": "Training Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "trainer",
+   "label": "Trainer",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "topic",
+   "label": "Topic",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "duration_hours",
+   "label": "Duration (hours)",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "participants",
+   "label": "Participants",
+   "fieldtype": "Table",
+   "options": "Training Participant",
+   "reqd": 0
+  },
+  {
+   "fieldname": "total_participants",
+   "label": "Total Participants",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "attachments",
+   "label": "Attachments",
+   "fieldtype": "Table",
+   "options": "HSE Attachment",
+   "reqd": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "HSE Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HSE Engineer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HSE Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Clinic Service Head",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "autoname": "format:TRN-{YYYY}-{####}",
+ "naming_rule": "Expression"
+}

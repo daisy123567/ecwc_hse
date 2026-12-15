@@ -1,0 +1,42 @@
+{
+ "doctype": "Report",
+ "name": "Weekly Site HSE Inspection Report",
+ "report_name": "Weekly Site HSE Inspection Report",
+ "ref_doctype": "HSE Inspection",
+ "module": "ECWC HSE",
+ "report_type": "Query Report",
+ "is_standard": "Yes",
+ "disabled": 0,
+ "query": "SELECT i.name AS \"Inspection:Link/HSE Inspection:140\",\n       i.inspection_type AS \"Type::170\",\n       i.project AS \"Project:Link/Project:140\",\n       i.inspection_date AS \"Date:Date:100\",\n       i.inspector AS \"Inspector:Link/Employee:140\",\n       i.overall_result AS \"Result::130\",\n       i.open_findings AS \"Open Findings:Int:110\"\nFROM `tabHSE Inspection` i\nWHERE i.inspection_date BETWEEN %(from_date)s AND %(to_date)s\nORDER BY i.inspection_date, i.inspection_type",
+ "creation": "2026-12-13 00:00:00.000000",
+ "modified": "2026-12-13 00:00:00.000000",
+ "owner": "Administrator",
+ "roles": [
+  {
+   "role": "HSE Officer"
+  },
+  {
+   "role": "HSE Engineer"
+  },
+  {
+   "role": "HSE Manager"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "filters": [
+  {
+   "fieldname": "from_date",
+   "label": "From Date",
+   "fieldtype": "Date",
+   "mandatory": 1
+  },
+  {
+   "fieldname": "to_date",
+   "label": "To Date",
+   "fieldtype": "Date",
+   "mandatory": 1
+  }
+ ]
+}

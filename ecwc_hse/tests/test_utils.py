@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 
-from ecwc_hse.hse import utils as u
+from ecwc_hse.ecwc_hse import utils as u
 
 
 class TestRules(unittest.TestCase):

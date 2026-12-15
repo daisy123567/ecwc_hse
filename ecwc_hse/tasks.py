@@ -1,7 +1,7 @@
 import frappe
 from frappe.utils import getdate, nowdate
 
-from ecwc_hse.hse import utils
+from ecwc_hse.ecwc_hse import utils
 
 
 def daily():

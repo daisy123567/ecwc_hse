@@ -1,0 +1,195 @@
+{
+ "doctype": "DocType",
+ "name": "Corrective Action",
+ "module": "ECWC HSE",
+ "custom": 0,
+ "creation": "2026-12-13 00:00:00.000000",
+ "modified": "2026-12-13 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "engine": "InnoDB",
+ "field_order": [
+  "action_type",
+  "source_type",
+  "source_name",
+  "source_row",
+  "project",
+  "description",
+  "responsible",
+  "due_date",
+  "status",
+  "closed_on",
+  "sb_work_stoppage",
+  "stoppage_reason",
+  "stoppage_from",
+  "stoppage_to",
+  "attachments"
+ ],
+ "fields": [
+  {
+   "fieldname": "action_type",
+   "label": "Action Type",
+   "fieldtype": "Select",
+   "options": "Disciplinary Action\nSafety Alert\nWork Stoppage",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "source_type",
+   "label": "Source Type",
+   "fieldtype": "Select",
+   "options": "Incident Report\nHSE Audit"
+  },
+  {
+   "fieldname": "source_name",
+   "label": "Source",
+   "fieldtype": "Dynamic Link",
+   "options": "source_type"
+  },
+  {
+   "fieldname": "source_row",
+   "label": "Source Row",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "project",
+   "label": "Project",
+   "fieldtype": "Link",
+   "options": "Project"
+  },
+  {
+   "fieldname": "description",
+   "label": "Description",
+   "fieldtype": "Text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "responsible",
+   "label": "Responsible",
+   "fieldtype": "Link",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "due_date",
+   "label": "Due Date",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Open\nIn Progress\nClosed",
+   "default": "Open",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "closed_on",
+   "label": "Closed On",
+   "fieldtype": "Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_work_stoppage",
+   "label": "Work Stoppage",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "stoppage_reason",
+   "label": "Stoppage Reason",
+   "fieldtype": "Text",
+   "options": "d=eval:doc.action_type=='Work Stoppage';m=eval:doc.action_type=='Work Stoppage'"
+  },
+  {
+   "fieldname": "stoppage_from",
+   "label": "Stoppage From",
+   "fieldtype": "Datetime",
+   "options": "d=eval:doc.action_type=='Work Stoppage'"
+  },
+  {
+   "fieldname": "stoppage_to",
+   "label": "Stoppage To",
+   "fieldtype": "Datetime",
+   "options": "d=eval:doc.action_type=='Work Stoppage'"
+  },
+  {
+   "fieldname": "attachments",
+   "label": "Attachments",
+   "fieldtype": "Table",
+   "options": "HSE Attachment",
+   "reqd": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "HSE Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HSE Engineer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HSE Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Project Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Director",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "autoname": "format:CA-{YYYY}-{####}",
+ "naming_rule": "Expression"
+}

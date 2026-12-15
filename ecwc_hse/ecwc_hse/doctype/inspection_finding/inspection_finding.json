@@ -1,0 +1,64 @@
+{
+ "doctype": "DocType",
+ "name": "Inspection Finding",
+ "module": "ECWC HSE",
+ "custom": 0,
+ "creation": "2026-12-13 00:00:00.000000",
+ "modified": "2026-12-13 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "engine": "InnoDB",
+ "field_order": [
+  "observation",
+  "severity",
+  "action_required",
+  "responsible",
+  "due_date",
+  "closed"
+ ],
+ "fields": [
+  {
+   "fieldname": "observation",
+   "label": "Observation",
+   "fieldtype": "Small Text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "severity",
+   "label": "Severity",
+   "fieldtype": "Select",
+   "options": "Low\nMedium\nHigh",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "action_required",
+   "label": "Action Required",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "responsible",
+   "label": "Responsible",
+   "fieldtype": "Link",
+   "options": "Employee",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "due_date",
+   "label": "Due Date",
+   "fieldtype": "Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "closed",
+   "label": "Closed",
+   "fieldtype": "Check",
+   "in_list_view": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}

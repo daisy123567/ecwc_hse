@@ -1,0 +1,145 @@
+{
+ "doctype": "DocType",
+ "name": "Renewal Request",
+ "module": "ECWC HSE",
+ "custom": 0,
+ "creation": "2026-12-13 00:00:00.000000",
+ "modified": "2026-12-13 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "engine": "InnoDB",
+ "field_order": [
+  "insurance_register",
+  "insurance_type",
+  "requested_on",
+  "new_start_date",
+  "new_end_date",
+  "new_premium",
+  "new_covered_categories",
+  "status",
+  "applied",
+  "attachments"
+ ],
+ "fields": [
+  {
+   "fieldname": "insurance_register",
+   "label": "Insurance Register",
+   "fieldtype": "Link",
+   "options": "Insurance Register",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "insurance_type",
+   "label": "Insurance Type",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "fetch_from": "insurance_register.insurance_type"
+  },
+  {
+   "fieldname": "requested_on",
+   "label": "Requested On",
+   "fieldtype": "Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "new_start_date",
+   "label": "New Start Date",
+   "fieldtype": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "new_end_date",
+   "label": "New End Date",
+   "fieldtype": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "new_premium",
+   "label": "New Premium",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "new_covered_categories",
+   "label": "Categories To Add",
+   "fieldtype": "Table",
+   "options": "Insurance Covered Category",
+   "reqd": 0
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Draft\nSubmitted\nRenewed\nRejected",
+   "default": "Draft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "applied",
+   "label": "Applied To Register",
+   "fieldtype": "Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "attachments",
+   "label": "Attachments",
+   "fieldtype": "Table",
+   "options": "HSE Attachment",
+   "reqd": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Medical Insurance Staff",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Medical Insurance Team Leader",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HSE Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "HSE Engineer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "autoname": "format:REN-{YYYY}-{###}",
+ "naming_rule": "Expression"
+}

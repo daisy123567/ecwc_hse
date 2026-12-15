@@ -1,0 +1,32 @@
+{
+ "doctype": "Report",
+ "name": "HSE Stock Balance",
+ "report_name": "HSE Stock Balance",
+ "ref_doctype": "Bin",
+ "module": "ECWC HSE",
+ "report_type": "Query Report",
+ "is_standard": "Yes",
+ "disabled": 0,
+ "query": "SELECT b.item_code AS \"Item:Link/Item:150\", i.item_name AS \"Item Name::220\",\n       i.item_group AS \"Group:Link/Item Group:160\", b.warehouse AS \"Warehouse:Link/Warehouse:170\",\n       b.actual_qty AS \"Balance:Float:100\"\nFROM `tabBin` b\nJOIN `tabItem` i ON i.name = b.item_code\nWHERE i.item_group IN ('PPE', 'Safety Materials', 'Environmental Measurement Devices', 'Fire Extinguishers', 'Other HSE Materials')\nORDER BY i.item_group, i.item_name",
+ "creation": "2026-12-13 00:00:00.000000",
+ "modified": "2026-12-13 00:00:00.000000",
+ "owner": "Administrator",
+ "roles": [
+  {
+   "role": "HSE Officer"
+  },
+  {
+   "role": "HSE Engineer"
+  },
+  {
+   "role": "HSE Manager"
+  },
+  {
+   "role": "Store Keeper"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "filters": []
+}
